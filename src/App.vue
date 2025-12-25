@@ -45,6 +45,7 @@ function resetGame() {
         {{ cell }}
       </button>
     </div>
+    <p>Current player: {{ currentPlayer }}</p>
     <p v-if="winner">{{ winner }} wins!</p>
     <p v-else-if="isDraw">It's a draw!</p>
     <button @click="resetGame">Reset</button>
