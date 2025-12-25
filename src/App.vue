@@ -68,5 +68,10 @@ function resetGame() {
   width: 60px;
   height: 60px;
   font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #000;
+  box-sizing: border-box;
 }
 </style>
