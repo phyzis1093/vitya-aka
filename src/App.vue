@@ -1,29 +1,71 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue'
+
+const board = ref(Array(9).fill(''))
+const currentPlayer = ref('X')
+const winner = ref<string | null>(null)
+
+const isDraw = computed(() => board.value.every(cell => cell !== '') && !winner.value)
+
+function makeMove(index: number) {
+  if (board.value[index] || winner.value) return
+  board.value[index] = currentPlayer.value
+  if (checkWinner(currentPlayer.value)) {
+    winner.value = currentPlayer.value
+  } else {
+    currentPlayer.value = currentPlayer.value === 'X' ? 'O' : 'X'
+  }
+}
+
+function checkWinner(player: string) {
+  const winCombos = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ]
+  return winCombos.some(combo => combo.every(i => board.value[i] === player))
+}
+
+function resetGame() {
+  board.value = Array(9).fill('')
+  currentPlayer.value = 'X'
+  winner.value = null
+}
 </script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div class="tic-tac-toe">
+    <div class="board">
+      <button
+        v-for="(cell, index) in board"
+        :key="index"
+        @click="makeMove(index)"
+        :class="cell"
+      >
+        {{ cell }}
+      </button>
+    </div>
+    <p v-if="winner">{{ winner }} wins!</p>
+    <p v-else-if="isDraw">It's a draw!</p>
+    <button @click="resetGame">Reset</button>
   </div>
-  <HelloWorld msg="im a pidor Vite + Vue" />
 </template>
 
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.tic-tac-toe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  gap: 5px;
+  margin-bottom: 10px;
 }
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
+.board button {
+  width: 60px;
+  height: 60px;
+  font-size: 2rem;
 }
 </style>
