@@ -67,7 +67,7 @@ function resetGame() {
 }
 .board button {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1 / 1;
   font-size: 2rem;
   display: flex;
   align-items: center;
