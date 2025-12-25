@@ -76,5 +76,7 @@ function resetGame() {
   justify-content: center;
   border: 1px solid #000;
   box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
 }
 </style>
