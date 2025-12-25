@@ -61,13 +61,15 @@ function resetGame() {
 .board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
   gap: 5px;
   margin-bottom: 10px;
   width: 300px;
+  height: 300px;
 }
 .board button {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   font-size: 2rem;
   display: flex;
   align-items: center;
